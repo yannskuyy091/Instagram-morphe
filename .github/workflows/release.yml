@@ -40,13 +40,17 @@ jobs:
           ORG_GRADLE_PROJECT_gpr.user: ${{ github.actor }}
           ORG_GRADLE_PROJECT_gpr.key: ${{ secrets.GITHUB_TOKEN }}
           MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
-        run: bash ./gradlew :patches:build -x test --dependency-verification=off
+        run: |
+          bash ./gradlew :patches:build :patches:assemble -x test --dependency-verification=off
+          echo "=== Mencari file .mpp yang dihasilkan ==="
+          find . -type f \( -name "*.mpp" -o -name "bundle.sha256" \)
 
       - name: Upload .mpp & SHA-256 to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
           name: Release ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
+          fail_on_unmatched_files: true
           files: |
-            patches/build/release/*.mpp
-            patches/build/release/bundle.sha256
+            **/build/**/*.mpp
+            **/build/**/bundle.sha256
