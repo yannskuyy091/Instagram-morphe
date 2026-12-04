@@ -30,9 +30,7 @@ jobs:
       - name: Build .mpp release bundle
         env:
           MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
-        run: |
-          chmod +x gradlew
-          ./gradlew :patches:build
+        run: bash ./gradlew :patches:build
 
       - name: Upload .mpp & SHA-256 to GitHub Releases
         uses: softprops/action-gh-release@v2
