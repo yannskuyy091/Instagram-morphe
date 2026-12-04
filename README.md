@@ -1,81 +1,64 @@
-![HushGram. Keep the moments. Cut the noise.](assets/readme-hero.png)
+# 📱 Instagram-morphe
 
-<p align="center">
-  <img src="https://img.shields.io/badge/version-0.0.23-E1306C" alt="Version 0.0.23">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0"></a>
-  <img src="https://img.shields.io/badge/platform-Android%209%2B-3DDC84" alt="Platform Android 9+">
-  <img src="https://img.shields.io/badge/Instagram-457.0.0.55.73-E1306C" alt="Instagram 457.0.0.55.73">
-  <img src="https://img.shields.io/badge/for-Morphe%20Manager%202.10.1%2B-8A2BE2" alt="For Morphe Manager 2.10.1 or newer">
-</p>
+<div align="center">
 
-<p align="center">
-  <a href="https://ko-fi.com/X8K126YVER">
-    <img height="42" src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" alt="Buy me a coffee on Ko-fi" />
-  </a>
-</p>
+![Version](https://img.shields.io/badge/Version-0.0.23-ff2e63?style=for-the-badge)
+![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Android%209%2B-3ddc84?style=for-the-badge&logo=android&logoColor=white)
+![Target Instagram](https://img.shields.io/badge/Instagram-457.0.0.55.73-E4405F?style=for-the-badge&logo=instagram&logoColor=white)
+![Morphe Manager](https://img.shields.io/badge/Morphe%20Manager-2.10.1%2B-7b2cbf?style=for-the-badge)
 
-<p align="center">
-  <sub><em>If HushGram makes Instagram better for you, a coffee helps me keep testing patches and maintaining them as Instagram changes.</em></sub>
-</p>
+**A curated Morphe (HushGram) patch repository for Instagram on Android — eliminate ads, sanitize tracking links, enable Ghost Mode, and take full control of your feed.**
 
-# <img src="assets/icon.png" width="36" alt=""> HushGram
+[Features](#-key-features) • [Prerequisites](#-prerequisites) • [Installation](#-installation-guide) • [Account Safety](#-account-safety--warnings) • [Signing Key](#-signing-key-management) • [Patch List](#-featured-patches)
 
-HushGram is a set of [Morphe](https://morphe.software) patches for Instagram on Android. You bring the Instagram APK, Morphe Manager patches it on your phone, and you get an Instagram with a settings screen full of switches the stock app doesn't have. Hide ads, suggested posts and Meta AI. Strip tracking tags from the links you share. Watch stories and lives without landing on the viewer list. Save reels, stories, photos and voice messages, lock your chats, rearrange the tab bar and a lot more.
+</div>
 
-Most switches start off, so a freshly patched Instagram looks like Instagram until you turn something on. It's the Instagram member of a small family. [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) does the same job for Facebook, and HushGram is built on its foundation.
+---
 
-The latest release is [v0.0.23](https://github.com/SysAdminDoc/HushGram/releases/tag/v0.0.23), with 212 patches. Add it to Morphe Manager with [this link](https://morphe.software/add-source?github=SysAdminDoc%2FHushGram).
+## 📖 Overview
 
-What changed in each version is in the [changelog](CHANGELOG.md).
+**Instagram-morphe** provides modular **Morphe (HushGram)** patch integration for the official Instagram Android client (`com.instagram.android`). By patching a clean Instagram APK directly on your device via **Morphe Manager**, you unlock a dedicated settings panel packed with granular toggles for privacy, media downloads, UI customization, and feed decluttering.
 
-This project has no connection to Meta or to the Morphe project. Neither endorses it, and neither wrote it.
+By default, almost all patch switches start in the **`OFF`** state upon fresh installation—keeping the app identical to stock Instagram until you explicitly enable the features you want.
 
-## Install
+> **Disclaimer:** This repository is an independent distribution/mirror and is not affiliated with, endorsed by, or connected to Meta Platforms, Inc. or the upstream Morphe developers. Upstream patch source powered by [SysAdminDoc/HushGram](https://github.com/SysAdminDoc/HushGram).
 
-1. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager) 2.10.1 or newer.
-2. Add HushGram as a patch source by opening [this link](https://morphe.software/add-source?github=SysAdminDoc%2FHushGram) on your phone. Or in Manager open **Sources**, tap **+**, choose **Remote** and enter `github.com/SysAdminDoc/HushGram`. Use HushGram as your only Instagram source, since mixing in another one can stop patching.
-3. Get Instagram 457.0.0.55.73 from APKMirror. Take [the bundle labelled (arm64-v8a) (480-640dpi) (Android 9.0+), build 386314341](https://www.apkmirror.com/apk/instagram/instagram-instagram/instagram-457-0-0-55-73-release/). The (480dpi) one, build 386314297, works too. Older 32-bit phones take the armeabi-v7a bundle, build 386314340, and 64-bit emulators the x86_64 one, build 386314286 (see [Supported Instagram builds](#supported-instagram-builds)).
-4. Uninstall the Instagram you got from the Play Store. The patched app is signed with your own key, so Android won't install it over Meta's. Uninstalling signs you out, so have your password and two-factor codes ready. On a rooted phone, Manager's Root Mount can lay HushGram over the Play Store app instead, and you stay signed in.
-5. In Morphe Manager, pick the Instagram file, keep the default patch selection or change it, and patch.
-6. Open HushGram settings and turn on what you want. It's at the top of Instagram's Settings and activity. A long press on the Instagram logo at the top of your feed opens it too.
+---
 
-Prefer a local source? Download the `.mpp` file from the [latest release](https://github.com/SysAdminDoc/HushGram/releases/latest) and add it through **Sources > + > Local**. It won't update itself, and it's a patch bundle, not an Instagram APK.
+## ✨ Key Features
 
-When a patch can't find its target in your Instagram file, patching stops with a message saying what's missing instead of handing you an app that quietly does nothing. Please report a stop like that.
+- **🚫 Ad-Free & Decluttered Feed:** Remove sponsored posts, reels, and stories, hide algorithmic suggestions, and strip out Meta AI search prompts and buttons.
+- **🕵️ Privacy & Ghost Mode:** View Stories and Live broadcasts anonymously without appearing on viewer lists, read DMs without sending read receipts, and block accidental likes/replies while Ghost Mode is active.
+- **🔗 Automatic Link Sanitization:** Strip tracking parameters (`igsh`, `stkn`, `utm_source`, etc.) automatically when copying or sharing links, and bypass Instagram's internal click-tracker by opening external links directly in your default browser.
+- **📥 Built-in Media Downloader:** Download Reels, Stories, photos, and voice notes directly inside the app at maximum available quality (with optional VP9/H.264 fallback conversion).
+- **🔒 Interaction Guards & Chat Security:** Lock specific chats, require confirmation dialogs before placing calls, following accounts, liking posts, or refreshing feeds to prevent accidental taps.
+- **🎨 Interface Customization:** Apply custom accent colors (including *Material You* dynamic theming on Android 12+), enable Pure Black Dark Mode (`#000000`), customize the bottom navigation Tab Bar, and hide cluttered Reels overlays.
 
-Android's developer verification doesn't touch a patched Instagram yet. Since September 30, 2026, it only covers installs from a few participating stores in Brazil, Indonesia, Singapore and Thailand. Google plans to bring it to every certified phone in 2027. The patched app is signed with your own key, which no developer has registered, but you won't need to register anything. Once it reaches your phone, turn on Android's advanced flow (a one-time setup that makes you wait a day before you confirm it's you), then tap **Install Anyway** at the warning. When Android asks how long to keep it on, pick indefinitely rather than 7 days, because updates to unregistered apps fail once it's off. Installs over ADB aren't affected. Google's [verification FAQ](https://developer.android.com/developer-verification/guides/faq) has the details.
+---
 
-There are Hush patch sources for other apps too: [Hushfacebook](https://github.com/SysAdminDoc/HushFacebook) for Facebook, [HushMessenger](https://github.com/SysAdminDoc/HushMessenger) for Messenger, [HushPine](https://github.com/SysAdminDoc/HushPine) for PineDrama, [HushPinterest](https://github.com/SysAdminDoc/HushPinterest) for Pinterest, [HushTelegram](https://github.com/SysAdminDoc/HushTelegram) for Telegram, [HushThreads](https://github.com/SysAdminDoc/HushThreads) for Threads, [Hushfeed](https://github.com/SysAdminDoc/HushFeed) for TikTok and [HushTumblr](https://github.com/SysAdminDoc/HushTumblr) for Tumblr. Each one is a separate source in Manager, so add only the ones for apps you patch.
+## 📋 Prerequisites
 
-## Before you sign in
+Before patching, ensure your environment meets the following requirements:
 
-> [!WARNING]
-> Meta's [Terms of Use](https://help.instagram.com/581066165581870) don't allow modified versions of its apps, and Meta can disable accounts that break them. Nobody outside Meta knows what gets an account suspended, so nobody can promise yours won't be.
->
-> - **Assume Meta can tell.** A patched Instagram has a different signing certificate, and Instagram 456 carries Play Integrity and Keystore attestation code. `Restore trust on re-signed builds` keeps parts of the app working on a re-signed build, but it doesn't make the APK Meta-signed.
-> - **Try a spare account first** if you'd rather not put the one you care about on the line. People whose accounts were suspended on patched Instagram often describe a new or long-idle account signing in on a fresh install. That's what they saw, not a proven cause.
-> - **Keep the sign-in you have.** Update over the top with the same signing key, or use Root Mount on a rooted phone, rather than starting fresh each time.
->
-> In HushGram settings, a red ! marks each switch that changes what Instagram sends to Meta, so Meta can see it. The patch table below says which ones. If your account does get suspended, `If your account gets suspended` at the bottom of HushGram settings says what to do and how to appeal.
->
-> HushGram doesn't post, like, follow or message for you, and it doesn't change how you sign in. It also leaves out Instagram Plus, saving deleted messages, saving the Instants people send you and keeping copies of stories after they expire. Other Instagram mods offer those. People using piko's Instagram patches have reported banned accounts, and I suspect features like these may be part of the reason. Nobody has proven it, so leaving them out is a precaution.
+| Component | Recommended Version / Specification |
+| :--- | :--- |
+| **Operating System** | Android 9.0 (Pie) or newer |
+| **Patcher** | **Morphe Manager** `2.10.1` or newer |
+| **Target APK** | **Instagram `457.0.0.55.73`** (Download from APKMirror) |
+| **Supported APK Variants** | • `arm64-v8a` (480–640dpi) — Build `386314341` *(Recommended for modern devices)*<br>• `arm64-v8a` (480dpi) — Build `386314297`<br>• `armeabi-v7a` (32-bit) — Build `386314340`<br>• `x86_64` (64-bit Emulators) — Build `386314286` |
 
-## Keep your signing key
+---
 
-Morphe Manager signs the patched Instagram with a key it makes on your phone, and Android only installs an update over your copy when the update carries that same key. With the same key your sign-in and data survive every update.
+## 🚀 Installation Guide
 
-Back it up right after your first patch. In Morphe Manager open **Settings → System → Import & export → Signing key**, tap **Export** and keep the `Morphe.keystore` file somewhere private, since anyone who has it can sign an APK your phone will take as an update. On a new phone, import it before you patch anything. A different key means uninstalling the patched Instagram first, which deletes its data and signs you out. Morphe's own guide is [Backup and keystore](https://github.com/MorpheApp/morphe-manager/blob/main/docs/backup-and-keystore.md).
+### Method 1: Remote Patch Source (Recommended)
 
-## Patches
-
-There are 215 patches for `com.instagram.android`, checked against Instagram 457.0.0.55.73. Manager's simple mode includes 210 of them, so you don't need Expert mode to get any feature below. A patch that comes in this way changes nothing until you turn its switch on in HushGram settings, and each description says where that switch is. A few start on: Hide ads, Sanitize sharing links, Open links in external browser, Remove build expired popup, Hide suggested posts, Hide suggested stories, Hide Meta AI's search and posts switches, Show if a profile follows you, Download any reel, Download any story, Keep the reel speed, Open reel links on that reel, Keep story buttons below the story and Back closes the comment photo. Story ring size and Default playback quality start on too, but they keep Instagram's own size and quality until you pick one. Tab bar layout has no switch at all and keeps the bar Instagram gives you until you pick another.
-
-Five patches stay out of simple mode. Tick them in Manager's patch list (Expert mode, then **Choose patches**) if you want them:
-
-- **Change version code** raises the version code for good. Going back means uninstalling Instagram, and every later HushGram build needs it too.
-- **GmsCore support** makes Instagram ask [microG-RE](https://github.com/MorpheApp/MicroG-RE) for push notifications and its other Play services needs. Pick it only if microG-RE is on your phone, because there's no switch to send them back to Google.
-- **Install next to Instagram** makes the build a second app with its own package, data and sign-in (see [Two Instagrams on one phone](#two-instagrams-on-one-phone)).
-- **Pure black dark mode** rewrites Instagram's colors when you patch and has no switch to turn it off.
+1. Install **Morphe Manager** (`2.10.1+`) on your Android device.
+2. Open **Morphe Manager** → navigate to **Sources** → tap **`+`** → select **Remote**.
+3. Enter the patch source URL:
+   ```text
+   [https://github.com/SysAdminDoc/HushGram](https://github.com/SysAdminDoc/HushGram)am's colors when you patch and has no switch to turn it off.
 - **View DM photos and videos anonymously** is a test feature until the sender's side is checked with two accounts.
 
 In Expert mode the patches are grouped under Ads, Ghost mode, Privacy, Messages, Feed, Stories, Reels, Playback, Interaction, Comments, Profiles, Interface, Downloads, Updates, Fixes and Settings, and most of those match a section in HushGram settings.
