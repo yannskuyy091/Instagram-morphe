@@ -1,6 +1,6 @@
- 📱 Instagram-morphe
-
 <div align="center">
+
+<h1>📱 Instagram-morphe</h1>
 
 ![Version](https://img.shields.io/badge/Version-0.0.23-ff2e63?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)
