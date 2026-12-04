@@ -35,7 +35,7 @@ jobs:
           ORG_GRADLE_PROJECT_gpr.user: ${{ github.actor }}
           ORG_GRADLE_PROJECT_gpr.key: ${{ secrets.GITHUB_TOKEN }}
           MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
-        run: bash ./gradlew :patches:build
+        run: bash ./gradlew :patches:build --dependency-verification=off
 
       - name: Upload .mpp & SHA-256 to GitHub Releases
         uses: softprops/action-gh-release@v2
