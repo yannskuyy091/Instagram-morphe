@@ -42,8 +42,9 @@ jobs:
           MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
         run: |
           bash ./gradlew :patches:build :patches:assemble -x test --dependency-verification=off
-          echo "=== Mencari file .mpp yang dihasilkan ==="
-          find . -type f \( -name "*.mpp" -o -name "bundle.sha256" \)
+          mkdir -p release-assets
+          find . -type f -name "*.mpp" -exec cp {} release-assets/ \;
+          sha256sum release-assets/*.mpp > release-assets/bundle.sha256
 
       - name: Upload .mpp & SHA-256 to GitHub Releases
         uses: softprops/action-gh-release@v2
@@ -52,5 +53,5 @@ jobs:
           name: Release ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
           fail_on_unmatched_files: true
           files: |
-            **/build/**/*.mpp
-            **/build/**/bundle.sha256
+            release-assets/*.mpp
+            release-assets/bundle.sha256
